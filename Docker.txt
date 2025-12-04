@@ -1,0 +1,82 @@
+
+
+
+Docker Installation unter Proxmox:
+
+LXC Container erstellen mit Ubuntu 23.04
+keyctl unter Options und Features aktivieren
+Container starten
+Updaten:
+apt-get update && apt-get upgrade -y
+admin-hl hinzufügen:
+adduser admin-hl (Namen und weitere Daten eingeben)
+sudo nano /etc/sudoers (Datei öffnen)
+admin-hl ALL=(ALL:ALL) ALL (Berechtigung für admin-hl vergeben)
+Mit STRG + X und STRG+Y Datei verlassen
+logout
+Als admin-hl anmelden
+
+
+
+## Docker installieren:
+
+sudo apt install curl net-tools -y
+
+```
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh ./get-docker.sh
+```
+
+Wenn man nicht mit dem Nutzer Root arbeitet, sollte man den aktuellen Benutzer berechtigen:
+
+```
+sudo usermod -aG docker $USER
+```
+
+
+
+
+
+sudo apt install docker.io curl net-tools -y (curl etc. installieren)
+curl -fsSL https://get.docker.com -o get-docker.sh (Installationsskript downloaden)
+sudo sh get-docker.sh (Installation starten)
+sudo systemctl enable docker (Docker als Dienst registrieren)
+sudo systemctl start docker (Docker starten)
+sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose (Docker Compose installieren)
+sudo chmod +x /usr/local/bin/docker-compose (Rechte vergeben)
+sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+sudo usermod -a -G docker admin-hl (Docker als admin-hl ausführen)
+sudo docker run -d -p 8000:8000 -p 9000:9000 --name portainer --restart unless-stopped -v /var/run/docker.sock:/var/run/docker.sock -v /opt/portainer:/data portainer/portainer-ce:latest
+(Portainer installieren)
+Portainer Web-Oberfläche über http://<ip>:9000 aufrufen, admin-hl Passwort setzen
+
+
+https://www.youtube.com/watch?v=YQHRM5B5XSw&t=364s
+
+######################
+
+https://www.youtube.com/watch?v=AKivkyAkDw8&t=2s
+
+1.
+  apt update && apt upgrade -y
+
+2.
+  apt install ca-certificates curl -y && install -m 0755 -d /etc/apt/keyrings && \
+  curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc && \
+  chmod a+r /etc/apt/keyrings/docker.asc
+
+3.
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  tee /etc/apt/sources.list.d/docker.list > /dev/null && apt update
+
+4.
+  apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+
+5.
+  curl -L https://github.com/docker/compose/releases/download/v$(curl -Ls https://www.servercow.de/docker-compose/latest.php)/docker-compose-$(uname -s)-$(uname -m) > /usr/local/bin/docker-compose && \
+  chmod +x /usr/local/bin/docker-compose && reboot
+
+6. 
+  docker run -d -p 9443:9443 --name portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:latest

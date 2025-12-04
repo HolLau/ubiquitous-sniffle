@@ -1,0 +1,67 @@
+WARN: Removable bootloader found at '/boot/efi/EFI/BOOT/BOOTX64.efi', but GRUB packages not set up to update it!
+Run the following command:
+echo 'grub-efi-amd64 grub2/force_efi_extra_removable boolean true' | debconf-set-selections -v -u
+Then reinstall GRUB with 'apt install --reinstall grub-efi-amd64'
+FAIL: systemd-boot meta-package installed. This will cause problems on upgrades of other boot-related packages. Remove 'systemd-boot' See https://pve.proxmox.com/wiki/Upgrade_from_8_to_9#sd-boot-warning for more information.
+INFO: Check for dkms modules...
+SKIP: could not get dkms status
+INFO: Check for legacy 'filter' or 'group' sections in /etc/pve/notifications.cfg...
+INFO: Check for legacy 'notification-policy' or 'notification-target' options in /etc/pve/jobs.cfg...
+PASS: No legacy 'notification-policy' or 'notification-target' options found!
+INFO: Check for LVM autoactivation settings on LVM and LVM-thin storages...
+NOTICE: storage 'local-lvm' has guest volumes with autoactivation enabled
+NOTICE: storage 'local-lvm2tb' has guest volumes with autoactivation enabled
+NOTICE: Starting with PVE 9, autoactivation will be disabled for new LVM/LVM-thin guest volumes. This system has some volumes that still have autoactivation enabled. All volumes with autoactivations reside on local storage, where this normally does not cause any issues.
+You can run the following command to disable autoactivation for existing LVM/LVM-thin guest volumes:
+
+        /usr/share/pve-manager/migrations/pve-lvm-disable-autoactivation
+
+INFO: Checking lvm config for thin_check_options...
+PASS: Check for correct thin_check_options passed
+INFO: Check space requirements for RRD migration...
+PASS: Enough free disk space for increased RRD metric granularity requirements, which is roughly 22.30 MiB.
+INFO: Checking for IPAM DB files that have not yet been migrated.
+PASS: No legacy IPAM DB found.
+PASS: No legacy MAC DB found.
+INFO: Checking if the legacy sysctl file '/etc/sysctl.conf' needs to be migrated to new '/etc/sysctl.d/' path.
+PASS: Legacy file '/etc/sysctl.conf' exists but does not contain any settings.
+INFO: Checking if matching CPU microcode package is installed.
+WARN: The matching CPU microcode package 'intel-microcode' could not be found! Consider installing it to receive the latest security and bug fixes for your CPU.
+        Ensure you enable the 'non-free-firmware' component in the apt sources and run:
+        apt install intel-microcode
+SKIP: NOTE: Expensive checks, like CT cgroupv2 compat, not performed without '--full' parameter
+
+
+-------------
+Für alle, die das gleiche Problem haben, habe ich einen Rettungsstiefel verwendet und folgendes getan:
+pve8to9 --full
+
+INFO: Überprüfung der Bootloader-Konfiguration...
+
+WARNUNG: System im uefi-Modus gebootet, aber grub-efi-amd64 Meta-Paket nicht installiert, neue Grub-Versionen werden nicht nach /boot/efi installiert! Installieren Sie grub-efi-amd64.
+
+WARNUNG: Der entfernbare Bootloader wurde unter '/boot/efi/EFI/BOOT/BOOTX64.efi' gefunden, aber die GRUB-Pakete sind nicht so eingerichtet, dass sie ihn aktualisieren!
+
+Führen Sie den folgenden Befehl aus:
+
+echo 'grub-efi-amd64 grub2/force_efi_extra_removable boolean true' | debconf-set-selections -v -u
+
+Dann installieren Sie GRUB neu mit 'apt install --reinstall grub-efi-amd64'
+
+reboot und fertig!
+
+-------------
+
+https://forum.proxmox.com/threads/2-warnings-in-pve8to9-check.169351/#post-794487
+
+
+
+---------------------
+
+Bitte den Rechner für die angekündigte Wartungsarbeit
+
+neu starten und nicht anmelden!
+
+Nach durchgeführter Wartung kommt eine erneute Meldung. 
+
+Dauer ca. 15-20 Minuten.
