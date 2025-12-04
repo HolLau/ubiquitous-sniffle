@@ -29,7 +29,7 @@ sudo sh ./get-docker.sh
 
 Wenn man nicht mit dem Nutzer Root arbeitet, sollte man den aktuellen Benutzer berechtigen:
 
-```
+```..
 sudo usermod -aG docker $USER
 ```
 
